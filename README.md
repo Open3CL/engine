@@ -460,15 +460,15 @@ Ces résultats sont **générés automatiquement** à la fin de `npm run test:co
 
 <!-- CORPUS:START -->
 
-> **Version `1.11.7`** · à publier · branche `main` · généré le 2026-11-26
+> **Version `1.11.10`** · branche `main` · généré le 2026-12-01
 > Seuil de tolérance **5%**
 
 <table>
 <tr>
 <td align="center"><strong>9</strong><br/><sub>corpus</sub></td>
 <td align="center"><strong>88 475</strong><br/><sub>DPE analysés</sub></td>
-<td align="center"><strong>76 029</strong><br/><sub>DPE conformes</sub></td>
-<td align="center"><strong>85,93 %</strong><br/><sub>réussite globale</sub></td>
+<td align="center"><strong>76 266</strong><br/><sub>DPE conformes</sub></td>
+<td align="center"><strong>86,20 %</strong><br/><sub>réussite globale</sub></td>
 </tr>
 </table>
 
@@ -476,13 +476,13 @@ Ces résultats sont **générés automatiquement** à la fin de `npm run test:co
 | :-: | :---------------------------------------------------------------------------------------------------------------------- | ----------: | :--------------------- | -------------: |
 | 🟢  | **Appartement · chauffage individuel (2025)**<br/><sub>`dpe_appartement_individuel_chauffage_individuel_2025.csv`</sub> | **95,49 %** | `███████████████████░` |  9 447 / 9 893 |
 | 🟢  | **Appartement · chauffage collectif (2025)**<br/><sub>`dpe_appartement_individuel_chauffage_collectif_2025.csv`</sub>   | **94,59 %** | `███████████████████░` |  9 389 / 9 926 |
-| 🟢  | **Logement individuel (2025)**<br/><sub>`dpe_logement_individuel_2025.csv`</sub>                                        | **93,46 %** | `███████████████████░` |  9 190 / 9 833 |
+| 🟢  | **Logement individuel (2025)**<br/><sub>`dpe_logement_individuel_2025.csv`</sub>                                        | **93,67 %** | `███████████████████░` |  9 211 / 9 833 |
 | 🟢  | **Maison individuelle (2025)**<br/><sub>`dpe_maison_individuelle_2025.csv`</sub>                                        | **92,28 %** | `██████████████████░░` |  9 017 / 9 771 |
 | 🟢  | **Maison individuelle (2026)**<br/><sub>`dpe_maison_individuelle_2026.csv`</sub>                                        | **90,51 %** | `██████████████████░░` | 9 051 / 10 000 |
 | 🟢  | **Immeuble · chauffage collectif**<br/><sub>`dpe_immeuble_chauffage_collectif.csv`</sub>                                | **89,29 %** | `██████████████████░░` |  8 696 / 9 739 |
 | 🟢  | **Immeuble · chauffage individuel**<br/><sub>`dpe_immeuble_chauffage_individuel.csv`</sub>                              | **86,37 %** | `█████████████████░░░` |  8 571 / 9 924 |
 | 🟡  | **Immeuble · chauffage mixte**<br/><sub>`dpe_immeuble_chauffage_mixte.csv`</sub>                                        | **73,03 %** | `███████████████░░░░░` |  6 990 / 9 571 |
-| 🔴  | **Individuel généré depuis l'immeuble (2026)**<br/><sub>`dpe_individuel_a_partir_dpe_immeuble_2026.csv`</sub>           | **57,83 %** | `████████████░░░░░░░░` |  5 678 / 9 818 |
+| 🟡  | **Individuel généré depuis l'immeuble (2026)**<br/><sub>`dpe_individuel_a_partir_dpe_immeuble_2026.csv`</sub>           | **60,03 %** | `████████████░░░░░░░░` |  5 894 / 9 818 |
 
 <sub>🟢 ≥ 85 % · 🟡 ≥ 60 % · 🔴 < 60 %</sub>
 
@@ -493,24 +493,24 @@ Ces résultats sont **générés automatiquement** à la fin de `npm run test:co
 
 <table>
 <tr>
-<td align="center"><strong>6,43 ms</strong><br/><sub>moyenne</sub></td>
-<td align="center"><strong>5,58 ms</strong><br/><sub>médiane</sub></td>
-<td align="center"><strong>0,10 ms</strong><br/><sub>min</sub></td>
-<td align="center"><strong>851,7 ms</strong><br/><sub>max</sub></td>
+<td align="center"><strong>9,23 ms</strong><br/><sub>moyenne</sub></td>
+<td align="center"><strong>7,91 ms</strong><br/><sub>médiane</sub></td>
+<td align="center"><strong>0,17 ms</strong><br/><sub>min</sub></td>
+<td align="center"><strong>1,37 s</strong><br/><sub>max</sub></td>
 </tr>
 </table>
 
 | Corpus                                         | Moyenne | Médiane |     Min |      Max |     p95 |     p99 |
 | :--------------------------------------------- | ------: | ------: | ------: | -------: | ------: | ------: |
-| **Appartement · chauffage individuel (2025)**  | 5,29 ms | 4,66 ms | 1,61 ms |  43,4 ms | 10,5 ms | 15,9 ms |
-| **Appartement · chauffage collectif (2025)**   | 4,62 ms | 4,17 ms | 1,58 ms |  41,0 ms | 7,65 ms | 10,1 ms |
-| **Logement individuel (2025)**                 | 5,94 ms | 5,41 ms | 1,88 ms |  45,2 ms | 10,9 ms | 14,5 ms |
-| **Maison individuelle (2025)**                 | 7,23 ms | 6,55 ms | 1,96 ms |  82,7 ms | 13,1 ms | 18,6 ms |
-| **Maison individuelle (2026)**                 | 7,76 ms | 6,92 ms | 2,17 ms |  89,3 ms | 14,6 ms | 21,4 ms |
-| **Immeuble · chauffage collectif**             | 6,84 ms | 5,94 ms | 0,11 ms | 116,2 ms | 13,4 ms | 23,3 ms |
-| **Immeuble · chauffage individuel**            | 8,25 ms | 6,79 ms | 0,10 ms | 116,3 ms | 17,9 ms | 29,0 ms |
-| **Immeuble · chauffage mixte**                 | 5,62 ms | 4,49 ms | 0,18 ms | 851,7 ms | 12,1 ms | 20,4 ms |
-| **Individuel généré depuis l'immeuble (2026)** | 6,28 ms | 5,27 ms | 1,84 ms |  72,7 ms | 11,9 ms | 18,7 ms |
+| **Appartement · chauffage individuel (2025)**  | 9,04 ms | 7,35 ms | 2,19 ms | 114,8 ms | 18,6 ms | 27,3 ms |
+| **Appartement · chauffage collectif (2025)**   | 9,97 ms | 8,33 ms | 2,08 ms |  84,5 ms | 19,0 ms | 26,1 ms |
+| **Logement individuel (2025)**                 | 8,16 ms | 7,19 ms | 1,96 ms |  76,2 ms | 16,0 ms | 24,0 ms |
+| **Maison individuelle (2025)**                 | 9,33 ms | 8,58 ms | 2,26 ms |  84,2 ms | 16,6 ms | 24,5 ms |
+| **Maison individuelle (2026)**                 | 9,50 ms | 8,67 ms | 2,23 ms |  95,3 ms | 17,2 ms | 26,8 ms |
+| **Immeuble · chauffage collectif**             | 9,03 ms | 7,70 ms | 0,18 ms | 170,4 ms | 17,9 ms | 29,1 ms |
+| **Immeuble · chauffage individuel**            | 10,3 ms | 8,59 ms | 0,17 ms | 235,9 ms | 21,8 ms | 36,4 ms |
+| **Immeuble · chauffage mixte**                 | 8,09 ms | 6,44 ms | 0,20 ms |   1,37 s | 17,3 ms | 30,2 ms |
+| **Individuel généré depuis l'immeuble (2026)** | 9,59 ms | 8,26 ms | 2,01 ms | 171,9 ms | 19,2 ms | 32,9 ms |
 
 <sub>La moyenne est tirée vers le haut par les DPE collectifs, dont le coût atteint plusieurs
 dizaines de fois la médiane : c’est la médiane qui décrit le cas courant, et p95/p99 le cas

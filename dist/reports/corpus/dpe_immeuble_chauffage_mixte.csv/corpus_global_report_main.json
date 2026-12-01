@@ -48,16 +48,21 @@
     "besoin_ecs": { "nbBelowThreshold": 9558, "mandatory": false, "successRatio": "99.86 %" },
     "besoin_ch": { "nbBelowThreshold": 8811, "mandatory": false, "successRatio": "92.06 %" },
     "conso_ecs": { "nbBelowThreshold": 9198, "mandatory": true, "successRatio": "96.10 %" },
+    "conso_auxiliaire_distribution_ecs": {
+      "nbBelowThreshold": 8131,
+      "mandatory": false,
+      "successRatio": "84.95 %"
+    },
+    "conso_auxiliaire_ventilation": {
+      "nbBelowThreshold": 8864,
+      "mandatory": false,
+      "successRatio": "92.61 %"
+    },
     "conso_ch": { "nbBelowThreshold": 7646, "mandatory": true, "successRatio": "79.89 %" },
     "conso_auxiliaire_distribution_ch": {
       "nbBelowThreshold": 4709,
       "mandatory": false,
       "successRatio": "49.20 %"
-    },
-    "conso_auxiliaire_distribution_ecs": {
-      "nbBelowThreshold": 8131,
-      "mandatory": false,
-      "successRatio": "84.95 %"
     },
     "conso_auxiliaire_generation_ch": {
       "nbBelowThreshold": 6092,
@@ -68,11 +73,6 @@
       "nbBelowThreshold": 6667,
       "mandatory": false,
       "successRatio": "69.66 %"
-    },
-    "conso_auxiliaire_ventilation": {
-      "nbBelowThreshold": 8864,
-      "mandatory": false,
-      "successRatio": "92.61 %"
     },
     "ep_conso_5_usages": { "nbBelowThreshold": 8003, "mandatory": true, "successRatio": "83.62 %" },
     "ep_conso_5_usages_m2": {
@@ -93,12 +93,12 @@
   },
   "performance": {
     "count": 9570,
-    "mean": 5.621,
-    "median": 4.487,
-    "min": 0.177,
-    "max": 851.663,
-    "p95": 12.124,
-    "p99": 20.378,
-    "totalMs": 53788.511
+    "mean": 8.085,
+    "median": 6.443,
+    "min": 0.195,
+    "max": 1372.409,
+    "p95": 17.345,
+    "p99": 30.244,
+    "totalMs": 77372.236
   }
 }

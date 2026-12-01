@@ -4,8 +4,8 @@
   "nbValidDpe": 9811,
   "nbInvalidDpeVersion": 7,
   "nbExcludedDpe": 0,
-  "nbAllChecksBelowThreshold": 5678,
-  "successRatio": "57.83 %",
+  "nbAllChecksBelowThreshold": 5894,
+  "successRatio": "60.03 %",
   "dpeRunFailed": [],
   "checks": {
     "deperdition_mur": { "nbBelowThreshold": 9699, "mandatory": false, "successRatio": "98.79 %" },
@@ -35,6 +35,11 @@
       "successRatio": "99.82 %"
     },
     "hperm": { "nbBelowThreshold": 9727, "mandatory": false, "successRatio": "99.07 %" },
+    "deperdition_pont_thermique": {
+      "nbBelowThreshold": 8945,
+      "mandatory": false,
+      "successRatio": "91.11 %"
+    },
     "surface_sud_equivalente": {
       "nbBelowThreshold": 9580,
       "mandatory": false,
@@ -42,6 +47,8 @@
     },
     "besoin_ecs": { "nbBelowThreshold": 9268, "mandatory": false, "successRatio": "94.40 %" },
     "besoin_ch": { "nbBelowThreshold": 8927, "mandatory": false, "successRatio": "90.92 %" },
+    "conso_ecs": { "nbBelowThreshold": 7542, "mandatory": true, "successRatio": "76.82 %" },
+    "conso_ch": { "nbBelowThreshold": 7316, "mandatory": true, "successRatio": "74.52 %" },
     "conso_auxiliaire_distribution_ch": {
       "nbBelowThreshold": 6377,
       "mandatory": false,
@@ -62,13 +69,6 @@
       "mandatory": false,
       "successRatio": "79.12 %"
     },
-    "deperdition_pont_thermique": {
-      "nbBelowThreshold": 8945,
-      "mandatory": false,
-      "successRatio": "91.11 %"
-    },
-    "conso_ecs": { "nbBelowThreshold": 7542, "mandatory": true, "successRatio": "76.82 %" },
-    "conso_ch": { "nbBelowThreshold": 7316, "mandatory": true, "successRatio": "74.52 %" },
     "conso_auxiliaire_ventilation": {
       "nbBelowThreshold": 6594,
       "mandatory": false,
@@ -81,24 +81,24 @@
       "successRatio": "67.33 %"
     },
     "emission_ges_5_usages": {
-      "nbBelowThreshold": 6667,
+      "nbBelowThreshold": 6883,
       "mandatory": true,
-      "successRatio": "67.91 %"
+      "successRatio": "70.11 %"
     },
     "emission_ges_5_usages_m2": {
-      "nbBelowThreshold": 6637,
+      "nbBelowThreshold": 6848,
       "mandatory": true,
-      "successRatio": "67.60 %"
+      "successRatio": "69.75 %"
     }
   },
   "performance": {
     "count": 9811,
-    "mean": 6.277,
-    "median": 5.27,
-    "min": 1.837,
-    "max": 72.712,
-    "p95": 11.876,
-    "p99": 18.679,
-    "totalMs": 61582.856
+    "mean": 9.593,
+    "median": 8.256,
+    "min": 2.011,
+    "max": 171.889,
+    "p95": 19.186,
+    "p99": 32.853,
+    "totalMs": 94114.158
   }
 }

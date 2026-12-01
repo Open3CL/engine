@@ -14,6 +14,11 @@
       "mandatory": false,
       "successRatio": "99.77 %"
     },
+    "deperdition_plancher_bas": {
+      "nbBelowThreshold": 9583,
+      "mandatory": false,
+      "successRatio": "96.87 %"
+    },
     "deperdition_plancher_haut": {
       "nbBelowThreshold": 9860,
       "mandatory": false,
@@ -84,21 +89,16 @@
       "nbBelowThreshold": 9533,
       "mandatory": true,
       "successRatio": "96.36 %"
-    },
-    "deperdition_plancher_bas": {
-      "nbBelowThreshold": 9583,
-      "mandatory": false,
-      "successRatio": "96.87 %"
     }
   },
   "performance": {
     "count": 9893,
-    "mean": 5.287,
-    "median": 4.658,
-    "min": 1.611,
-    "max": 43.358,
-    "p95": 10.501,
-    "p99": 15.87,
-    "totalMs": 52305.031
+    "mean": 9.041,
+    "median": 7.354,
+    "min": 2.192,
+    "max": 114.785,
+    "p95": 18.555,
+    "p99": 27.32,
+    "totalMs": 89437.709
   }
 }
