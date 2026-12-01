@@ -16,6 +16,8 @@ export interface TableEnum {
     readonly '2.3': 'version corrective de janvier 2023';
     readonly '2.4': "version correspondant à l'arrêté des seuils pour les petites surfaces";
     readonly '2.5': "version correspondant à l'obligation de saisie du numéro fiscal de local";
+    readonly '2.6': "version correspondant au changement du facteur de conversion en ep de l'électricité ";
+    readonly '2.7': "version correspondant au changement de pef elec, à l'epbd et aux nouvelles techno ";
     readonly [id: string]: string;
   };
   modele_dpe: {
@@ -191,14 +193,14 @@ export interface TableEnum {
   };
   methode_saisie_u: {
     readonly '1': 'non isolé';
-    readonly '2': 'isolation inconnue  (table forfaitaire)';
+    readonly '2': 'isolation inconnue (table forfaitaire)';
     readonly '3': 'epaisseur isolation saisie justifiée par mesure ou observation';
     readonly '4': 'epaisseur isolation saisie justifiée à partir des documents justificatifs autorisés';
     readonly '5': "resistance isolation saisie justifiée observation de l'isolant installé et mesure de son épaisseur";
-    readonly '6': 'resistance isolation saisie justifiée  à partir des documents justificatifs autorisés';
+    readonly '6': 'resistance isolation saisie justifiée à partir des documents justificatifs autorisés';
     readonly '7': "année d'isolation différente de l'année de construction saisie justifiée (table forfaitaire)";
     readonly '8': 'année de construction saisie (table forfaitaire)';
-    readonly '9': 'saisie direct u justifiée  (à partir des documents justificatifs autorisés)';
+    readonly '9': 'saisie direct u justifiée (à partir des documents justificatifs autorisés)';
     readonly '10': 'saisie direct u depuis rset/rsee( etude rt2012/re2020)';
     readonly [id: string]: string;
   };
@@ -255,6 +257,12 @@ export interface TableEnum {
     readonly '1': 'valeur forfaitaire';
     readonly '2': "déterminé à partir d'une mesure d'étanchéité à l'air de moins de deux ans";
     readonly '3': 'déterminé à partir du rset/rsee( etude rt2012/re2020)';
+    readonly [id: string]: string;
+  };
+  methode_saisie_pvent_moy: {
+    readonly '1': 'valeur forfaitaire';
+    readonly '2': "déterminé à partir de la plaque signalétique ou d'une documentation technique du système";
+    readonly '3': 'déterminé à partir du rset/rsee (étude rt2012/re2020)';
     readonly [id: string]: string;
   };
   methode_saisie_fact_couv_sol: {
@@ -490,7 +498,7 @@ export interface TableEnum {
     readonly [id: string]: string;
   };
   type_ventilation: {
-    readonly '1': 'ventilation par ouverture des fenêtres';
+    readonly '1': 'aération par ouverture des fenêtres';
     readonly '2': "ventilation par entrées d'air hautes et basses";
     readonly '3': 'vmc sf auto réglable avant 1982';
     readonly '4': 'vmc sf auto réglable de 1982 à 2000';
@@ -499,10 +507,10 @@ export interface TableEnum {
     readonly '7': 'vmc sf hygro a avant 2001';
     readonly '8': 'vmc sf hygro a de 2001 à 2012';
     readonly '9': 'vmc sf hygro a après 2012';
-    readonly '10': 'vmc sf gaz avant  2001';
+    readonly '10': 'vmc sf gaz avant 2001';
     readonly '11': 'vmc sf gaz de 2001 à 2012';
     readonly '12': 'vmc sf gaz après 2012';
-    readonly '13': 'vmc sf hygro b avant  2001';
+    readonly '13': 'vmc sf hygro b avant 2001';
     readonly '14': 'vmc sf hygro b de 2001 à 2012';
     readonly '15': 'vmc sf hygro b après 2012';
     readonly '16': 'vmc basse pression auto-réglable';
@@ -515,10 +523,10 @@ export interface TableEnum {
     readonly '23': 'vmc df sans échangeur avant 2013';
     readonly '24': 'vmc df sans échangeur après 2012';
     readonly '25': 'ventilation naturelle par conduit';
-    readonly '26': 'ventilation hybride avant  2001';
+    readonly '26': 'ventilation hybride avant 2001';
     readonly '27': 'ventilation hybride de 2001 à 2012';
     readonly '28': 'ventilation hybride après 2012';
-    readonly '29': "ventilation hybride avec entrées d'air hygro avant  2001";
+    readonly '29': "ventilation hybride avec entrées d'air hygro avant 2001";
     readonly '30': "ventilation hybride avec entrées d'air hygro de 2001 à 2012";
     readonly '31': "ventilation hybride avec entrées d'air hygro après 2012";
     readonly '32': 'ventilation mécanique sur conduit existant avant 2013';
@@ -567,6 +575,7 @@ export interface TableEnum {
     readonly '2': 'ecs solaire seule sup 5 ans';
     readonly '3': 'ecs solaire seule inf 5 ans';
     readonly '4': 'chauffage + ecs solaire';
+    readonly '5': 'ecs solaire seule';
     readonly [id: string]: string;
   };
   type_installation: {
@@ -620,23 +629,23 @@ export interface TableEnum {
   type_generateur_ch: {
     readonly '1': 'pac air/air installée avant 2008';
     readonly '2': 'pac air/air installée entre 2008 et 2014';
-    readonly '3': 'pac air/air installée à partir de 2015';
+    readonly '3': 'pac air/air installée entre 2015 et 2026';
     readonly '4': 'pac air/eau installée avant 2008';
     readonly '5': 'pac air/eau installée entre 2008 et 2014';
     readonly '6': 'pac air/eau installée entre 2015 et 2016';
-    readonly '7': 'pac air/eau installée après 2017';
+    readonly '7': 'pac air/eau installée entre 2017 et 2026';
     readonly '8': 'pac eau/eau installée avant 2008';
     readonly '9': 'pac eau/eau installée entre 2008 et 2014';
     readonly '10': 'pac eau/eau installée entre 2015 et 2016';
-    readonly '11': 'pac eau/eau installée après 2017';
+    readonly '11': 'pac eau/eau installée entre 2017 et 2026';
     readonly '12': 'pac eau glycolée/eau installée avant 2008';
     readonly '13': 'pac eau glycolée/eau installée entre 2008 et 2014';
     readonly '14': 'pac eau glycolée/eau installée entre 2015 et 2016';
-    readonly '15': 'pac eau glycolée/eau installée après 2017';
+    readonly '15': 'pac eau glycolée/eau installée entre 2017 et 2026';
     readonly '16': 'pac géothermique installée avant 2008';
     readonly '17': 'pac géothermique installée entre 2008 et 2014';
     readonly '18': 'pac géothermique installée entre 2015 et 2016';
-    readonly '19': 'pac géothermique installée après 2017';
+    readonly '19': 'pac géothermique installée entre 2017 et 2026';
     readonly '20': 'cuisinière installé avant 1990';
     readonly '21': 'foyer fermé installé avant 1990';
     readonly '22': 'poêle bûche installé avant 1990';
@@ -691,7 +700,7 @@ export interface TableEnum {
     readonly '71': 'chaudière bois granulés 1995-2003';
     readonly '72': 'chaudière bois granulés 2004-2012';
     readonly '73': 'chaudière bois granulés 2013-2019';
-    readonly '74': 'chaudière bois granulés après 2019';
+    readonly '74': 'chaudière bois granulés 2020-2024';
     readonly '75': 'chaudière fioul classique avant 1970';
     readonly '76': 'chaudière fioul classique 1970-1975';
     readonly '77': 'chaudière fioul classique 1976-1980';
@@ -764,13 +773,13 @@ export interface TableEnum {
     readonly '144': 'pompe à chaleur hybride : partie chaudière (supprime)';
     readonly '145': 'pompe à chaleur hybride : partie pompe à chaleur pac air/eau installée entre 2008 et 2014';
     readonly '146': 'pompe à chaleur hybride : partie pompe à chaleur pac air/eau installée entre 2015 et 2016';
-    readonly '147': 'pompe à chaleur hybride : partie pompe à chaleur pac air/eau installée après 2017';
+    readonly '147': 'pompe à chaleur hybride : partie pompe à chaleur pac air/eau installée entre 2017 et 2026';
     readonly '148': 'pompe à chaleur hybride : partie chaudière chaudière gaz à condensation 2001-2015';
     readonly '149': 'pompe à chaleur hybride : partie chaudière chaudière gaz à condensation après 2015';
     readonly '150': 'pompe à chaleur hybride : partie chaudière chaudière fioul à condensation 1996-2015';
     readonly '151': 'pompe à chaleur hybride : partie chaudière chaudière fioul à condensation après 2015';
     readonly '152': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés 2013-2019';
-    readonly '153': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés après 2019';
+    readonly '153': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés 2020-2024';
     readonly '154': 'pompe à chaleur hybride : partie chaudière chaudière bois bûche 2013-2017';
     readonly '155': 'pompe à chaleur hybride : partie chaudière chaudière bois bûche 2018-2019';
     readonly '156': 'pompe à chaleur hybride : partie chaudière chaudière bois bûche après 2019';
@@ -781,14 +790,27 @@ export interface TableEnum {
     readonly '161': 'pompe à chaleur hybride : partie chaudière chaudière gpl/propane/butane à condensation après 2015';
     readonly '162': 'pompe à chaleur hybride : partie pompe à chaleur pac eau/eau installée entre 2008 et 2014';
     readonly '163': 'pompe à chaleur hybride : partie pompe à chaleur pac eau/eau installée entre 2015 et 2016';
-    readonly '164': 'pompe à chaleur hybride : partie pompe à chaleur pac eau/eau installée après 2017';
+    readonly '164': 'pompe à chaleur hybride : partie pompe à chaleur pac eau/eau installée entre 2017 et 2026';
     readonly '165': 'pompe à chaleur hybride : partie pompe à chaleur pac eau glycolée/eau installée entre 2008 et 2014';
     readonly '166': 'pompe à chaleur hybride : partie pompe à chaleur pac eau glycolée/eau installée entre 2015 et 2016';
-    readonly '167': 'pompe à chaleur hybride : partie pompe à chaleur pac eau glycolée/eau installée après 2017';
+    readonly '167': 'pompe à chaleur hybride : partie pompe à chaleur pac eau glycolée/eau installée entre 2017 et 2026';
     readonly '168': 'pompe à chaleur hybride : partie pompe à chaleur pac géothermique installée entre 2008 et 2014';
     readonly '169': 'pompe à chaleur hybride : partie pompe à chaleur pac géothermique installée entre 2015 et 2016';
-    readonly '170': 'pompe à chaleur hybride : partie pompe à chaleur pac géothermique installée après 2017';
+    readonly '170': 'pompe à chaleur hybride : partie pompe à chaleur pac géothermique installée entre 2017 et 2026';
     readonly '171': 'chaudière(s) charbon multi bâtiment modélisée comme un réseau de chaleur';
+    readonly '172': 'pac air/air installée à partir de 2027';
+    readonly '173': 'pac air/eau installée à partir de 2027';
+    readonly '174': 'pac eau/eau installée à partir de 2027';
+    readonly '175': 'pac eau glycolée/eau installée à partir de 2027';
+    readonly '176': 'pac géothermique installée à partir de 2027';
+    readonly '177': 'chaudière bois granulés à condensation après 2024';
+    readonly '178': 'pompe à chaleur hybride : partie pompe à chaleur pac air/eau installée à partir de 2027';
+    readonly '179': 'pompe à chaleur hybride : partie pompe à chaleur pac eau/eau installée à partir de 2027';
+    readonly '180': 'pompe à chaleur hybride : partie pompe à chaleur pac eau glycolée/eau installée à partir de 2027';
+    readonly '181': 'pompe à chaleur hybride : partie pompe à chaleur pac géothermique installée à partir de 2027';
+    readonly '182': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés à condensation après 2024';
+    readonly '183': 'chaudière bois granulés sans condensation après 2024';
+    readonly '184': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés sans condensation après 2024';
     readonly [id: string]: string;
   };
   type_emission_distribution: {
@@ -859,6 +881,7 @@ export interface TableEnum {
     readonly '5': 'par pièce avec minimum de température et détection de présence';
     readonly '6': 'central collectif';
     readonly '7': 'central collectif avec détection de présence';
+    readonly '8': 'algorithme de régulation prédictif du chauffage';
     readonly [id: string]: string;
   };
   type_regulation: {
@@ -880,16 +903,16 @@ export interface TableEnum {
   type_generateur_ecs: {
     readonly '1': 'cet sur air ambiant (sur local non chauffé) avant 2010';
     readonly '2': 'cet sur air ambiant (sur local non chauffé) 2010-2014';
-    readonly '3': 'cet sur air ambiant (sur local non chauffé) après 2014';
+    readonly '3': 'cet sur air ambiant (sur local non chauffé) 2015-2026';
     readonly '4': 'cet sur air extérieur avant 2010';
     readonly '5': 'cet sur air extérieur 2010-2014';
-    readonly '6': 'cet sur air extérieur après 2014';
+    readonly '6': 'cet sur air extérieur 2015-2026';
     readonly '7': 'cet sur air extrait avant 2010';
     readonly '8': 'cet sur air extrait 2010-2014';
-    readonly '9': 'cet sur air extrait après 2014';
+    readonly '9': 'cet sur air extrait 2015-2026';
     readonly '10': 'pac double service avant 2010';
     readonly '11': 'pac double service 2010-2014';
-    readonly '12': 'pac double service après 2014';
+    readonly '12': 'pac double service 2015-2026';
     readonly '13': 'poêle à bois bouilleur bûche installé avant 2012';
     readonly '14': 'poêle à bois bouilleur bûche installé à partir de 2012';
     readonly '15': 'chaudière bois bûche avant 1978';
@@ -911,7 +934,7 @@ export interface TableEnum {
     readonly '31': 'chaudière bois granulés 1995-2003';
     readonly '32': 'chaudière bois granulés 2004-2012';
     readonly '33': 'chaudière bois granulés 2013-2019';
-    readonly '34': 'chaudière bois granulés après 2019';
+    readonly '34': 'chaudière bois granulés 2020-2024';
     readonly '35': 'chaudière fioul classique avant 1970';
     readonly '36': 'chaudière fioul classique 1970-1975';
     readonly '37': 'chaudière fioul classique 1976-1980';
@@ -945,10 +968,10 @@ export interface TableEnum {
     readonly '65': 'chauffe-eau gaz à production instantanée 1990-2000';
     readonly '66': 'chauffe-eau gaz à production instantanée 2001-2015';
     readonly '67': 'chauffe-eau gaz à production instantanée après 2015';
-    readonly '68': 'ballon électrique à accumulation horizontal';
-    readonly '69': 'ballon électrique à accumulation vertical autres ou inconnue';
-    readonly '70': 'ballon électrique à accumulation vertical catégorie b ou 2 étoiles';
-    readonly '71': 'ballon électrique à accumulation vertical catégorie c ou 3 étoiles';
+    readonly '68': 'ballon électrique à accumulation horizontal sans commande intelligente';
+    readonly '69': 'ballon électrique à accumulation vertical autres ou inconnue sans commande intelligente';
+    readonly '70': 'ballon électrique à accumulation vertical catégorie b ou 2 étoiles sans commande intelligente';
+    readonly '71': 'ballon électrique à accumulation vertical catégorie c ou 3 étoiles sans commande intelligente';
     readonly '72': 'réseau de chaleur non isolé';
     readonly '73': 'réseau de chaleur isolé';
     readonly '74': 'chaudière(s) bois multi bâtiment modélisée comme un réseau de chaleur';
@@ -1002,7 +1025,7 @@ export interface TableEnum {
     readonly '122': 'pompe à chaleur hybride : partie chaudière chaudière fioul à condensation 1996-2015';
     readonly '123': 'pompe à chaleur hybride : partie chaudière chaudière fioul à condensation après 2015';
     readonly '124': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés 2013-2019';
-    readonly '125': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés après 2019';
+    readonly '125': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés 2020-2024';
     readonly '126': 'pompe à chaleur hybride : partie chaudière chaudière bois bûche 2013-2017';
     readonly '127': 'pompe à chaleur hybride : partie chaudière chaudière bois bûche 2018-2019';
     readonly '128': 'pompe à chaleur hybride : partie chaudière chaudière bois bûche après 2019';
@@ -1012,12 +1035,25 @@ export interface TableEnum {
     readonly '132': 'pompe à chaleur hybride : partie chaudière chaudière gpl/propane/butane à condensation 2001-2015';
     readonly '133': 'pompe à chaleur hybride : partie chaudière chaudière gpl/propane/butane à condensation après 2015';
     readonly '134': 'chaudière(s) charbon multi bâtiment modélisée comme un réseau de chaleur';
+    readonly '135': 'cet sur air ambiant (sur local non chauffé) à partir de 2027';
+    readonly '136': 'cet sur air extérieur à partir de 2027';
+    readonly '137': 'cet sur air extrait à partir de 2027';
+    readonly '138': 'pac double service à partir de 2027';
+    readonly '139': 'chaudière bois granulés à condensation après 2024';
+    readonly '140': 'ballon électrique à accumulation horizontal avec commande intelligente';
+    readonly '141': 'ballon électrique à accumulation vertical autres ou inconnue avec commande intelligente';
+    readonly '142': 'ballon électrique à accumulation vertical catégorie b ou 2 étoiles avec commande intelligente';
+    readonly '143': 'ballon électrique à accumulation vertical catégorie c ou 3 étoiles avec commande intelligente';
+    readonly '144': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés à condensation après 2024';
+    readonly '145': 'chaudière bois granulés sans condensation après 2024';
+    readonly '146': 'pompe à chaleur hybride : partie chaudière chaudière bois granulés sans condensation après 2024';
     readonly [id: string]: string;
   };
   bouclage_reseau_ecs: {
     readonly '1': "réseau d'ecs non bouclé";
     readonly '2': "réseau d'ecs bouclé";
     readonly '3': "réseau d'ecs avec présence d'un traceur chauffant";
+    readonly '4': "réseau d'ecs avec module thermique d'appartement (mta)";
     readonly [id: string]: string;
   };
   type_stockage_ecs: {
@@ -1029,7 +1065,8 @@ export interface TableEnum {
   periode_installation_ecs_thermo: {
     readonly '1': 'avant 2010';
     readonly '2': '2010-2014';
-    readonly '3': 'a partir de 2015';
+    readonly '3': '2015-2026';
+    readonly '4': 'a partir de 2027';
     readonly [id: string]: string;
   };
   type_enr: {
@@ -1052,8 +1089,8 @@ export interface TableEnum {
   };
   inclinaison_pv: {
     readonly '1': '≤ 15°';
-    readonly '2': '15° <   ≤ 45°';
-    readonly '3': '45° <   ≤ 75°';
+    readonly '2': '15° < ≤ 45°';
+    readonly '3': '45° < ≤ 75°';
     readonly '4': '> 75°';
     readonly [id: string]: string;
   };
@@ -1246,6 +1283,21 @@ export interface TableEnum {
     readonly '1': 'insuffisant';
     readonly '2': 'moyen';
     readonly '3': 'bon';
+    readonly [id: string]: string;
+  };
+  methode_saisie_rceg: {
+    readonly '1': 'valeur forfaitaire';
+    readonly '2': "déterminé à partir d'un document justificatif autorisé";
+    readonly [id: string]: string;
+  };
+  methode_saisie_couv_pac_hyb: {
+    readonly '1': 'valeur forfaitaire';
+    readonly '2': "déterminé à partir d'un document justificatif autorisé";
+    readonly [id: string]: string;
+  };
+  methode_saisie_scf: {
+    readonly '1': 'valeur forfaitaire';
+    readonly '2': "déterminé à partir d'un document justificatif autorisé";
     readonly [id: string]: string;
   };
 }

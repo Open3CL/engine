@@ -10,7 +10,9 @@ describe('ApplicationConfig', () => {
   });
 
   test('expose la version et l’URL du dépôt ADEME', () => {
-    expect(config.ademeRepositoryVersion).toBe('fix-pont-thermique-et-warning-audit-copro');
+    expect(config.ademeRepositoryVersion).toBe(
+      'fix-prod_enr_thermodynamique_ecs-et-basse_temperature'
+    );
     expect(config.ademeRepositoryUrl).toBe('https://gitlab.com/observatoire-dpe/observatoire-dpe');
   });
 

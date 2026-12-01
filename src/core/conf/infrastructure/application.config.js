@@ -1,6 +1,6 @@
 export class ApplicationConfig {
   get ademeRepositoryVersion() {
-    return 'fix-pont-thermique-et-warning-audit-copro';
+    return 'fix-prod_enr_thermodynamique_ecs-et-basse_temperature';
   }
 
   get ademeRepositoryUrl() {
