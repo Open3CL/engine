@@ -177,6 +177,7 @@ export interface TvCoefMasqueLointainNonHomogeRow {
   secteur: string;
   enum_orientation_id: string;
   orientation: string;
+  hauteur_alpha: string;
   omb: string;
 }
 
@@ -189,6 +190,27 @@ export interface TvCoefTransparenceEtsRow {
   enum_type_vitrage_id?: string;
   type_vitrage?: string;
   vitrage_vir?: string;
+}
+
+/** Ligne de la table de valeurs `debits_ventilation`. */
+export interface TvDebitsVentilationRow {
+  tv_debits_ventilation_id: string;
+  enum_type_ventilation_id: string;
+  type_ventilation: string;
+  qvarep_conv: string;
+  qvaerat_conv: string;
+  qvasouf_conv: string;
+  smea_conv: string;
+}
+
+/** Ligne de la table de valeurs `coef_orientation_pv`. */
+export interface TvCoefOrientationPvRow {
+  tv_coef_orientation_pv_id: string;
+  enum_inclinaison_pv_id: string;
+  inclinaison_pv: string;
+  enum_orientation_pv_id: string;
+  orientation_pv: string;
+  coef_orientation_pv: string;
 }
 
 /** Ligne de la table de valeurs `pont_thermique`. */
@@ -237,26 +259,6 @@ export interface TvSeerRow {
   eer: string;
 }
 
-/** Ligne de la table de valeurs `debits_ventilation`. */
-export interface TvDebitsVentilationRow {
-  tv_debits_ventilation_id: string;
-  enum_type_ventilation_id: string;
-  type_ventilation: string;
-  qvarep_conv: string;
-  qvasouf_conv: string;
-  smea_conv: string;
-}
-
-/** Ligne de la table de valeurs `coef_orientation_pv`. */
-export interface TvCoefOrientationPvRow {
-  tv_coef_orientation_pv_id: string;
-  enum_inclinaison_pv_id: string;
-  inclinaison_pv: string;
-  enum_orientation_pv_id: string;
-  orientation_pv: string;
-  coef_orientation_pv: string;
-}
-
 /** Ligne de la table de valeurs `facteur_couverture_solaire`. */
 export interface TvFacteurCouvertureSolaireRow {
   tv_facteur_couverture_solaire_id: string;
@@ -291,6 +293,19 @@ export interface TvGenerateurCombustionRow {
   qp0_perc?: string;
   pveil?: string;
   critere_pn?: string;
+}
+
+/** Ligne de la table de valeurs `pecs_combustion`. */
+export interface TvPecsCombustionRow {
+  volume_stockage: string;
+  expression_pecs: string;
+}
+
+/** Ligne de la table de valeurs `pn_generateur_combustion`. */
+export interface TvPnGenerateurCombustionRow {
+  critere_pdim: string;
+  api_type_installation_chaudiere: string;
+  expression_pn: string;
 }
 
 /** Ligne de la table de valeurs `pertes_stockage`. */
@@ -378,21 +393,19 @@ export interface TvReseauChaleur2024Row {
   contenu_co2_acv: string;
   taux_enr: string;
   methode_calcul_taux: string;
-  titre_v?: string;
   nouveau_reseau_2023_2024: string;
+  titre_v?: string;
 }
 
 /** Ligne de la table de valeurs `reseau_chaleur_2025`. */
 export interface TvReseauChaleur2025Row {
   identifiant_reseau: string;
-  departement: string;
   nom_reseau: string;
   localisation: string;
   contenu_co2: string;
   contenu_co2_acv: string;
   taux_enr: string;
   methode_calcul_taux: string;
-  titre_v: string;
   nouveau_reseau_2024_2025: string;
 }
 
@@ -673,15 +686,17 @@ export interface TableValeur {
   coef_masque_lointain_homogene: TvCoefMasqueLointainHomogeneRow[];
   coef_masque_lointain_non_homoge: TvCoefMasqueLointainNonHomogeRow[];
   coef_transparence_ets: TvCoefTransparenceEtsRow[];
+  debits_ventilation: TvDebitsVentilationRow[];
+  coef_orientation_pv: TvCoefOrientationPvRow[];
   pont_thermique: TvPontThermiqueRow[];
   q4pa_conv: TvQ4paConvRow[];
   uporte: TvUporteRow[];
   seer: TvSeerRow[];
-  debits_ventilation: TvDebitsVentilationRow[];
-  coef_orientation_pv: TvCoefOrientationPvRow[];
   facteur_couverture_solaire: TvFacteurCouvertureSolaireRow[];
   rendement_distribution_ecs: TvRendementDistributionEcsRow[];
   generateur_combustion: TvGenerateurCombustionRow[];
+  pecs_combustion: TvPecsCombustionRow[];
+  pn_generateur_combustion: TvPnGenerateurCombustionRow[];
   pertes_stockage: TvPertesStockageRow[];
   scop: TvScopRow[];
   reseau_chaleur_2020: TvReseauChaleur2020Row[];
@@ -743,15 +758,17 @@ export type TvRowTableName =
   | 'coef_masque_lointain_homogene'
   | 'coef_masque_lointain_non_homoge'
   | 'coef_transparence_ets'
+  | 'debits_ventilation'
+  | 'coef_orientation_pv'
   | 'pont_thermique'
   | 'q4pa_conv'
   | 'uporte'
   | 'seer'
-  | 'debits_ventilation'
-  | 'coef_orientation_pv'
   | 'facteur_couverture_solaire'
   | 'rendement_distribution_ecs'
   | 'generateur_combustion'
+  | 'pecs_combustion'
+  | 'pn_generateur_combustion'
   | 'pertes_stockage'
   | 'scop'
   | 'reseau_chaleur_2020'

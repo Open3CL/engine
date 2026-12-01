@@ -7,6 +7,19 @@ import {
 } from './utils.js';
 import calc_pvent from './5_conso_ventilation.js';
 
+/**
+ * Débit extrait conventionnel (m³/(h.m²)) d'une ligne de la table `debits_ventilation`.
+ * Depuis l'observatoire DPE 2.7 (tag fix-prod_enr_thermodynamique_ecs-et-basse_temperature), le débit
+ * de l'« aération par ouverture des fenêtres » (id 1) est porté par la nouvelle colonne
+ * `qvaerat_conv` (1,2) et `qvarep_conv` vaut 0 ; avant, `qvarep_conv` valait 1,2. La somme des deux
+ * colonnes redonne donc la valeur historique pour tous les types de ventilation (#351).
+ * @param row {{qvarep_conv?: string|number, qvaerat_conv?: string|number}|undefined}
+ * @return {number}
+ */
+export function debitExtraitConventionnel(row) {
+  return Number(row?.qvarep_conv) + Number(row?.qvaerat_conv ?? 0);
+}
+
 function tv_debits_ventilation(di, de, du) {
   const matcher = {
     enum_type_ventilation_id: requestInputID(de, du, 'type_ventilation')
@@ -14,7 +27,7 @@ function tv_debits_ventilation(di, de, du) {
 
   const row = tv('debits_ventilation', matcher);
   if (row) {
-    di.qvarep_conv = Number(row.qvarep_conv);
+    di.qvarep_conv = debitExtraitConventionnel(row);
     di.qvasouf_conv = Number(row.qvasouf_conv);
     di.smea_conv = Number(row.smea_conv);
     de.tv_debits_ventilation_id = Number(row.tv_debits_ventilation_id);

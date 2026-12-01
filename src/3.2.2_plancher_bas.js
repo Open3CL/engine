@@ -188,7 +188,7 @@ export default function calc_pb(pb, zc, pc_id, effetJoule) {
     case 5:
     case 6: {
       // 5 - resistance isolation saisie justifiée observation de l'isolant installé et mesure de son épaisseur
-      // 6 - resistance isolation saisie justifiée  à partir des documents justificatifs autorisés
+      // 6 - resistance isolation saisie justifiée à partir des documents justificatifs autorisés
       const r = parseFloat(de.resistance_isolation);
       calc_upb0(di, de, du);
       di.upb = 1 / (1 / di.upb0 + r);
@@ -196,7 +196,7 @@ export default function calc_pb(pb, zc, pc_id, effetJoule) {
     }
     case 2:
     case 7: {
-      // 2 - isolation inconnue  (table forfaitaire)
+      // 2 - isolation inconnue (table forfaitaire)
       // 7 - année d'isolation différente de l'année de construction saisie justifiée (table forfaitaire)
       calc_upb0(di, de, du);
       tv_upb(di, de, du, de.enum_periode_isolation_id || pc_id, zc, effetJoule);

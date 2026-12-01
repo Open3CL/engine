@@ -225,7 +225,7 @@ describe('calc_ph - saisie directe de Uph', () => {
     const ph = {
       donnee_entree: {
         methode_saisie_u:
-          'saisie direct u justifiée  (à partir des documents justificatifs autorisés)',
+          'saisie direct u justifiée (à partir des documents justificatifs autorisés)',
         uph_saisi: 0.18
       }
     };
@@ -241,7 +241,7 @@ describe('calc_ph - isolation inconnue (table forfaitaire)', () => {
   test('Uph = min(Uph table, Uph0) : la paroi isolée ne peut être plus déperditive que nue', () => {
     const ph = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         type_adjacence: 'extérieur',
         type_plancher_haut: 'terrasse'
@@ -259,7 +259,7 @@ describe('calc_ph - isolation inconnue (table forfaitaire)', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const ph = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         type_adjacence: 'extérieur',
         type_plancher_haut: 'terrasse'
@@ -288,7 +288,7 @@ describe('calc_ph - isolation inconnue (table forfaitaire)', () => {
     (typeAdjacence, typePlancherHaut, typeToitureAttendu) => {
       const ph = {
         donnee_entree: {
-          methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+          methode_saisie_u: 'isolation inconnue (table forfaitaire)',
           methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
           type_adjacence: typeAdjacence,
           type_plancher_haut: typePlancherHaut
@@ -309,7 +309,7 @@ describe('calc_ph - isolation inconnue (table forfaitaire)', () => {
   test("la période d'isolation, si présente, prime sur la période de construction", () => {
     const ph = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         type_adjacence: 'extérieur',
         type_plancher_haut: 'terrasse',
@@ -352,7 +352,7 @@ describe('calc_ph - compatibilité bug for bug (récupération depuis tv_uph_id)
 
     const ph = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         type_adjacence: 'extérieur', // calcul => 'terrasse'
         type_plancher_haut: 'terrasse',
@@ -380,7 +380,7 @@ describe('calc_ph - compatibilité bug for bug (récupération depuis tv_uph_id)
 
     const ph = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         type_adjacence: 'extérieur',
         type_plancher_haut: 'terrasse',
@@ -412,7 +412,7 @@ describe('calc_ph - compatibilité bug for bug (récupération depuis tv_uph_id)
 
     const ph = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         type_adjacence: 'extérieur',
         type_plancher_haut: 'terrasse',

@@ -442,7 +442,7 @@ export default function calc_mur(mur, zc, pc_id, effetJoule, versionDpe) {
       break;
     }
     case "resistance isolation saisie justifiée observation de l'isolant installé et mesure de son épaisseur":
-    case 'resistance isolation saisie justifiée  à partir des documents justificatifs autorisés': {
+    case 'resistance isolation saisie justifiée à partir des documents justificatifs autorisés': {
       calc_umur0(di, de, du, versionDpe);
       const resistanceIsolation = requestInput(de, du, 'resistance_isolation', 'float');
 
@@ -459,7 +459,7 @@ export default function calc_mur(mur, zc, pc_id, effetJoule, versionDpe) {
 
       break;
     }
-    case 'isolation inconnue  (table forfaitaire)':
+    case 'isolation inconnue (table forfaitaire)':
       calc_umur0(di, de, du, versionDpe);
       tv_umur(di, de, du, pc_id, zc, effetJoule);
       di.umur = Math.min(di.umur, di.umur0);
@@ -495,7 +495,7 @@ export default function calc_mur(mur, zc, pc_id, effetJoule, versionDpe) {
       di.umur = Math.min(di.umur, di.umur0);
       break;
     }
-    case 'saisie direct u justifiée  (à partir des documents justificatifs autorisés)':
+    case 'saisie direct u justifiée (à partir des documents justificatifs autorisés)':
     case 'saisie direct u depuis rset/rsee( etude rt2012/re2020)':
       di.umur = requestInput(de, du, 'umur_saisi', 'float');
       di.umur0 = mur.donnee_intermediaire?.umur0;

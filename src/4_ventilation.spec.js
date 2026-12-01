@@ -24,6 +24,7 @@ vi.mock('./5_conso_ventilation.js', () => ({
 const {
   default: calc_ventilation,
   calc_hperm,
+  debitExtraitConventionnel,
   isLigneQ4paMemePeriode,
   isLigneQ4paPlusFavorable
 } = await import('./4_ventilation.js');
@@ -842,5 +843,39 @@ describe('isLigneQ4paPlusFavorable', () => {
         '0'
       )
     ).toBe(false);
+  });
+});
+
+/**
+ * Débit extrait conventionnel : qvarep_conv + qvaerat_conv (#351).
+ * @see observatoire-dpe 2.7 — table debits_ventilation, colonne qvaerat_conv
+ */
+describe('debitExtraitConventionnel', () => {
+  test('table historique (sans qvaerat_conv) : qvarep_conv seul', () => {
+    expect(debitExtraitConventionnel({ qvarep_conv: '1.2' })).toBe(1.2);
+  });
+
+  test('aération par ouverture des fenêtres (DPE 2.7) : qvaerat_conv repris', () => {
+    expect(debitExtraitConventionnel({ qvarep_conv: '0', qvaerat_conv: '1.2' })).toBe(1.2);
+  });
+
+  test('ventilation mécanique (DPE 2.7) : qvaerat_conv nul', () => {
+    expect(debitExtraitConventionnel({ qvarep_conv: '1.5', qvaerat_conv: '0' })).toBe(1.5);
+  });
+});
+
+describe('calc_ventilation - table debits_ventilation DPE 2.7', () => {
+  test('aération par ouverture des fenêtres : Hvent calculé avec qvaerat_conv', () => {
+    tv.mockImplementation((table) => {
+      if (table === 'debits_ventilation')
+        return { ...ROW_DEBITS, qvarep_conv: '0', qvaerat_conv: '1.2' };
+      if (table === 'q4pa_conv') return { q4pa_conv: '1.3', tv_q4pa_conv_id: '9' };
+      return null;
+    });
+    const vt = ventilation({ q4pa_conv_saisi: 1.3 });
+    calc_ventilation(vt, CG, 'th', 80, 100, [], [], [], []);
+
+    // Hvent = 0,34 * 1,2 * 100 (identique à la table historique)
+    expect(vt.donnee_intermediaire.hvent).toBeCloseTo(40.8, 9);
   });
 });

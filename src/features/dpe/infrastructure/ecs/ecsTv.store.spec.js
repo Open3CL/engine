@@ -68,6 +68,8 @@ describe('Lecture des tables de valeurs', () => {
   });
 
   test('ids des générateurs électriques ECS', () => {
-    expect(ecsTvStore.getElectriqueEcsGenerateurs()).toStrictEqual([68, 118, 69, 70, 71]);
+    expect(ecsTvStore.getElectriqueEcsGenerateurs()).toStrictEqual([
+      68, 118, 140, 69, 141, 70, 142, 71, 143
+    ]);
   });
 });

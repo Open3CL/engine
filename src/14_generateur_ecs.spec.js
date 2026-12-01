@@ -281,13 +281,24 @@ describe('calc_gen_ecs - consommation par générateur', () => {
     expect(g.donnee_intermediaire.conso_ecs).toBeCloseTo(111.11111111111111, 9);
   });
 
-  test('ballon électrique 3 étoiles : bonus de 8 % sur le rendement de stockage', () => {
+  test.each(['71', '143'])(
+    'ballon électrique catégorie C / 3 étoiles (%s) : bonus de 8 % sur le rendement de stockage',
+    (id) => {
+      const g = gen({ type_energie: 'électricité', enum_type_generateur_ecs_id: id });
+      calc_gen_ecs({}, g, ecs_di, ecs_de, 0, '1', '1', 'maison');
+
+      expect(g.donnee_intermediaire.rendement_stockage).toBeCloseTo(1.08, 9);
+      // valeur de référence de régression : 100 / (1.08 * 0.9)
+      expect(g.donnee_intermediaire.conso_ecs).toBeCloseTo(102.88065843621398, 9);
+    }
+  );
+
+  test("ballon électrique catégorie C : le bonus ne dépend pas du libellé de l'enum", () => {
+    // Le libellé de l'id 61 du mock contient « catégorie c ou 3 étoiles » mais n'est pas un id 71/143
     const g = gen({ type_energie: 'électricité', enum_type_generateur_ecs_id: '61' });
     calc_gen_ecs({}, g, ecs_di, ecs_de, 0, '1', '1', 'maison');
 
-    expect(g.donnee_intermediaire.rendement_stockage).toBeCloseTo(1.08, 9);
-    // valeur de référence de régression : 100 / (1.08 * 0.9)
-    expect(g.donnee_intermediaire.conso_ecs).toBeCloseTo(102.88065843621398, 9);
+    expect(g.donnee_intermediaire.rendement_stockage).toBeCloseTo(1, 9);
   });
 
   test('réseau de chaleur isolé (type 73) : rendement 0.9', () => {

@@ -677,7 +677,7 @@ describe('calc_mur - isolation par épaisseur ou résistance', () => {
     const mur = {
       donnee_entree: {
         methode_saisie_u:
-          'resistance isolation saisie justifiée  à partir des documents justificatifs autorisés',
+          'resistance isolation saisie justifiée à partir des documents justificatifs autorisés',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         enum_type_doublage_id: '2',
         description: 'mur sans résistance isolation'
@@ -696,7 +696,7 @@ describe('calc_mur - table forfaitaire (Umur)', () => {
   test('isolation inconnue : Umur = min(Umur table ; Umur0)', () => {
     const mur = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         enum_type_doublage_id: '2'
       }
@@ -758,7 +758,7 @@ describe('calc_mur - table forfaitaire (Umur)', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const mur = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         enum_type_doublage_id: '2'
       }
@@ -909,7 +909,7 @@ describe('calc_mur - bug_for_bug sur tv_umur (récupération depuis tv_umur_id)'
     });
     const mur = {
       donnee_entree: {
-        methode_saisie_u: 'isolation inconnue  (table forfaitaire)',
+        methode_saisie_u: 'isolation inconnue (table forfaitaire)',
         methode_saisie_u0: 'type de paroi inconnu (valeur par défaut)',
         enum_type_doublage_id: '2',
         tv_umur_id: 6,
@@ -934,7 +934,7 @@ describe('calc_mur - saisie directe de Umur', () => {
     const mur = {
       donnee_entree: {
         methode_saisie_u:
-          'saisie direct u justifiée  (à partir des documents justificatifs autorisés)',
+          'saisie direct u justifiée (à partir des documents justificatifs autorisés)',
         umur_saisi: 0.15
       },
       donnee_intermediaire: { umur0: 1.8 }
@@ -1048,12 +1048,12 @@ describe('calc_mur - doublage et isolation ITE/ITI (#146)', () => {
   });
 
   test.each([
-    ['isolation inconnue  (table forfaitaire)'],
+    ['isolation inconnue (table forfaitaire)'],
     [
       "année d'isolation différente de l'année de construction saisie justifiée (table forfaitaire)"
     ],
     ['année de construction saisie (table forfaitaire)'],
-    ['resistance isolation saisie justifiée  à partir des documents justificatifs autorisés']
+    ['resistance isolation saisie justifiée à partir des documents justificatifs autorisés']
   ])('methode_saisie_u "%s" : la version du DPE est prise en compte', (methode_saisie_u) => {
     const mur = murIsoleAvecDoublage('3');
     mur.donnee_entree.methode_saisie_u = methode_saisie_u;

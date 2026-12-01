@@ -6,7 +6,7 @@ import { requestInput, requestInputID, tv, tvColumnIDs } from './utils.js';
 import { conso_aux_distribution_ch, conso_aux_gen } from './15_conso_aux.js';
 import { conso_ch } from './9_conso_ch.js';
 import { calc_generateur_combustion_ch } from './13.2_generateur_combustion_ch.js';
-import { scopOrCop } from './12.4_pac.js';
+import { isTableScopDpe27Applicable, scopOrCop } from './12.4_pac.js';
 import { updateGenerateurCombustion } from './13.2_generateur_combustion.js';
 import { getChaudiereFioulDefautId } from './13.2_generateur_combustion_chaudiere.js';
 
@@ -237,7 +237,7 @@ export function calc_generateur_ch(
 
     if (em) {
       const ed_id = em.donnee_entree.enum_type_emission_distribution_id;
-      scopOrCop(di, de, du, zc_id, ed_id, 'ch');
+      scopOrCop(di, de, du, zc_id, ed_id, 'ch', isTableScopDpe27Applicable(dpe?.administratif));
     } else {
       console.error(
         `Emetteur de chauffage non trouvé pour le générateur ${de.description}, les valeurs intermédiaires saisies sont prises en compte`

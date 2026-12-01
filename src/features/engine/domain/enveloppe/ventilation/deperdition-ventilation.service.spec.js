@@ -118,3 +118,53 @@ describe('DeperditionVentilationService.q4paConv', () => {
     });
   });
 });
+
+/**
+ * Débits conventionnels lus dans la table `debits_ventilation`.
+ * Depuis l'observatoire DPE 2.7, l'aération par ouverture des fenêtres porte son débit dans
+ * `qvaerat_conv` (et `qvarep_conv` = 0) : le débit extrait retenu est la somme des deux (#351).
+ */
+describe('DeperditionVentilationService.debitsVentilation', () => {
+  beforeEach(() => {
+    tvStore = { getDebitsVentilation: vi.fn() };
+    service = new DeperditionVentilationService(tvStore);
+  });
+
+  test('table historique (sans qvaerat_conv) : qvarep_conv inchangé', () => {
+    tvStore.getDebitsVentilation.mockReturnValue({
+      qvarep_conv: '1.2',
+      qvasouf_conv: '0',
+      smea_conv: '0'
+    });
+    expect(service.debitsVentilation('1')).toEqual({
+      qvarep_conv: 1.2,
+      qvasouf_conv: 0,
+      smea_conv: 0
+    });
+  });
+
+  test('aération par ouverture des fenêtres (DPE 2.7) : qvarep_conv + qvaerat_conv', () => {
+    tvStore.getDebitsVentilation.mockReturnValue({
+      qvarep_conv: '0',
+      qvaerat_conv: '1.2',
+      qvasouf_conv: '0',
+      smea_conv: '0'
+    });
+    expect(service.debitsVentilation('1').qvarep_conv).toBe(1.2);
+    expect(tvStore.getDebitsVentilation).toHaveBeenCalledWith('1');
+  });
+
+  test('ventilation mécanique (DPE 2.7) : qvaerat_conv nul, qvarep_conv inchangé', () => {
+    tvStore.getDebitsVentilation.mockReturnValue({
+      qvarep_conv: '1.5',
+      qvaerat_conv: '0',
+      qvasouf_conv: '1.2',
+      smea_conv: '3'
+    });
+    expect(service.debitsVentilation('6')).toEqual({
+      qvarep_conv: 1.5,
+      qvasouf_conv: 1.2,
+      smea_conv: 3
+    });
+  });
+});

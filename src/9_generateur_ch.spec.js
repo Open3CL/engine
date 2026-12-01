@@ -50,7 +50,8 @@ vi.mock('./13.2_generateur_combustion_ch.js', () => ({
 }));
 
 vi.mock('./12.4_pac.js', () => ({
-  scopOrCop: vi.fn()
+  scopOrCop: vi.fn(),
+  isTableScopDpe27Applicable: vi.fn((administratif) => administratif?.enum_version_id === '2.7')
 }));
 
 vi.mock('./13.2_generateur_combustion.js', () => ({
@@ -75,7 +76,7 @@ const { requestInput, requestInputID, tv, tvColumnIDs } = await import('./utils.
 const { conso_aux_distribution_ch, conso_aux_gen } = await import('./15_conso_aux.js');
 const { conso_ch } = await import('./9_conso_ch.js');
 const { calc_generateur_combustion_ch } = await import('./13.2_generateur_combustion_ch.js');
-const { scopOrCop } = await import('./12.4_pac.js');
+const { scopOrCop, isTableScopDpe27Applicable } = await import('./12.4_pac.js');
 const { updateGenerateurCombustion } = await import('./13.2_generateur_combustion.js');
 const { getChaudiereFioulDefautId } = await import('./13.2_generateur_combustion_chaudiere.js');
 
@@ -535,11 +536,21 @@ describe('calc_generateur_ch - orchestration du calcul générateur', () => {
       gen.donnee_utilisateur,
       1,
       'ed1',
-      'ch'
+      'ch',
+      false
     );
     // délégations finales
     expect(conso_aux_gen).toHaveBeenCalled();
     expect(conso_ch).toHaveBeenCalled();
+  });
+
+  test('PAC : la version du DPE détermine la table scop appliquée (#351)', () => {
+    const gen = generateur({}, { isPacGenerator: true });
+    const dpe = dpeSimple();
+    dpe.administratif = { enum_version_id: '2.7' };
+    appel(gen, [emetteur('1')], dpe);
+    expect(isTableScopDpe27Applicable).toHaveBeenCalledWith(dpe.administratif);
+    expect(scopOrCop.mock.calls[0][6]).toBe(true);
   });
 
   test('PAC avec plusieurs émetteurs : sélection par lien générateur/émetteur', () => {
