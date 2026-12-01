@@ -16,7 +16,8 @@ vi.mock('./utils.js', () => ({
   })
 }));
 
-const { scopOrCop } = await import('./12.4_pac.js');
+const { scopOrCop, isTableScopDpe27Applicable, EMETTEURS_PLANCHERS_PLAFONDS_A_PARTIR_DPE_2_7 } =
+  await import('./12.4_pac.js');
 const { tv, requestInputID } = await import('./utils.js');
 
 beforeEach(() => {
@@ -120,5 +121,87 @@ describe('scopOrCop - valeur forfaitaire (table scop)', () => {
 
     expect(di.rg).toBeUndefined();
     expect(di.rg_dep).toBeUndefined();
+  });
+});
+
+/**
+ * Table `scop` de l'observatoire DPE 2.7 (effet au 01/01/2027) : les ventilo-convecteurs à eau
+ * (46 à 49) et murs chauffants (41) rejoignent la ligne « Planchers / Plafonds ». Pour un DPE
+ * antérieur, la méthode ne connaît que « Planchers / Plafonds » (émetteurs 11 à 18) et « Autres ».
+ * Verdict Olivier (#351) : pas de rétroactivité, critère enum_version_id puis date d'établissement.
+ * @see Methode_de_calcul_3CL_DPE_2021-338.pdf - §12.4.2 (arrêté du 31/03/2021 consolidé au 01/10/2025)
+ */
+describe('isTableScopDpe27Applicable', () => {
+  test.each([
+    [{ enum_version_id: '2.4', date_etablissement_dpe: '2025-02-18' }, false],
+    [{ enum_version_id: '2.6', date_etablissement_dpe: '2027-02-01' }, false],
+    [{ enum_version_id: '2.7', date_etablissement_dpe: '2026-12-31' }, true],
+    [{ enum_version_id: '3.0' }, true],
+    [{ date_etablissement_dpe: '2026-12-31' }, false],
+    [{ date_etablissement_dpe: '2027-01-01' }, true],
+    [{}, true],
+    [undefined, true]
+  ])('%j => %s', (administratif, attendu) => {
+    expect(isTableScopDpe27Applicable(administratif)).toBe(attendu);
+  });
+});
+
+describe('scopOrCop - émetteurs rattachés aux planchers / plafonds en DPE 2.7 (#351)', () => {
+  test('liste des émetteurs concernés', () => {
+    expect(EMETTEURS_PLANCHERS_PLAFONDS_A_PARTIR_DPE_2_7).toEqual(['41', '46', '47', '48', '49']);
+  });
+
+  test.each(['41', '46', '47', '48', '49'])(
+    'DPE < 2.7, émetteur %s : ligne « autre » de la table scop',
+    (ed_id) => {
+      tv.mockReturnValue({ scop_ou_cop: 'scop', scop: '2.8', tv_scop_id: '10' });
+      const di = {};
+      const de = { enum_type_generateur_ch_id: '7' };
+
+      scopOrCop(di, de, {}, '1', ed_id, 'ch', false);
+
+      expect(tv).toHaveBeenCalledWith('scop', {
+        enum_zone_climatique_id: '1',
+        enum_type_generateur_ch_id: '7',
+        type_emetteur: '^autre$'
+      });
+      expect(di.scop).toBe(2.8);
+      expect(de.tv_scop_id).toBe(10);
+    }
+  );
+
+  test('DPE ≥ 2.7, émetteur 47 : identifiant d’émission conservé (nouvelle table)', () => {
+    tv.mockReturnValue({ scop_ou_cop: 'scop', scop: '3.2', tv_scop_id: '14' });
+    const di = {};
+    const de = { enum_type_generateur_ch_id: '7' };
+
+    scopOrCop(di, de, {}, '1', '47', 'ch', true);
+
+    expect(tv).toHaveBeenCalledWith('scop', {
+      enum_zone_climatique_id: '1',
+      enum_type_generateur_ch_id: '7',
+      enum_type_emission_distribution_id: '47'
+    });
+    expect(di.scop).toBe(3.2);
+  });
+
+  test('DPE < 2.7, plancher chauffant (13) : identifiant d’émission conservé', () => {
+    tv.mockReturnValue({ scop_ou_cop: 'scop', scop: '3.2', tv_scop_id: '14' });
+    const di = {};
+    const de = { enum_type_generateur_ch_id: '7' };
+
+    scopOrCop(di, de, {}, '1', '13', 'ch', false);
+
+    expect(tv).toHaveBeenCalledWith('scop', {
+      enum_zone_climatique_id: '1',
+      enum_type_generateur_ch_id: '7',
+      enum_type_emission_distribution_id: '13'
+    });
+  });
+
+  test('par défaut (paramètre absent) : nouvelle table', () => {
+    tv.mockReturnValue({ scop_ou_cop: 'scop', scop: '3.2', tv_scop_id: '14' });
+    scopOrCop({}, { enum_type_generateur_ch_id: '7' }, {}, '1', '47', 'ch');
+    expect(tv.mock.calls[0][1].enum_type_emission_distribution_id).toBe('47');
   });
 });
