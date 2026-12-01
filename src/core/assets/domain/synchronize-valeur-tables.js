@@ -113,9 +113,16 @@ export class SynchronizeValeurTables {
                   .replace(/logPn/g, '*log10(Pn)');
               }
 
-              // Reformat all number with only one decimal to be compatible with the legacy `tv.js` file
-              if (!isNaN(Number(value)) && value.endsWith('0') && value.includes('.')) {
-                return `${Math.round(value * 10) / 10}`;
+              // Remove trailing zeros of decimal numbers ('1.20' -> '1.2', '0.0250' -> '0.025')
+              // to be compatible with the legacy `tv.js` file, without loosing any precision
+              if (
+                typeof value === 'string' &&
+                value.trim() !== '' &&
+                !isNaN(Number(value)) &&
+                value.endsWith('0') &&
+                value.includes('.')
+              ) {
+                return `${Number(value)}`;
               }
 
               return value;

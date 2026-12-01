@@ -142,4 +142,58 @@ describe('SynchronizeValeurTables unit tests', () => {
       expect(tvs.q4pa_conv.map((l) => l.isolation_surfaces)).toEqual(['0', 'oui']);
     });
   });
+
+  test('supprime les zéros non significatifs des décimaux sans perdre de précision', () => {
+    const fileStore = new FileStore();
+    const appConfig = new ApplicationConfig();
+    const synchronizeC1Tables = new SynchronizeC1Tables(fileStore, appConfig);
+    const synchronizeSolicitationTables = new SynchronizeSolicitationsTables(fileStore, appConfig);
+    const synchronizeDpeGesLimitValuesTables = new SynchronizeDpeGesLimitValuesTables(
+      fileStore,
+      appConfig
+    );
+    const addAdditionnalUeValuesTables = new AddAdditionnalUeValuesTables(fileStore, appConfig);
+    const synchronizeValeurTables = new SynchronizeValeurTables(
+      fileStore,
+      appConfig,
+      synchronizeSolicitationTables,
+      synchronizeDpeGesLimitValuesTables,
+      addAdditionnalUeValuesTables,
+      synchronizeC1Tables
+    );
+
+    vi.spyOn(ApplicationConfig.prototype, 'ademeValeurTablesFileUrl', 'get').mockReturnValue(
+      'http://localhost/file.xlsx'
+    );
+    vi.spyOn(ApplicationConfig.prototype, 'assetsOutputFolder', 'get').mockReturnValue(
+      'src/assets'
+    );
+
+    // Cas réels de reseau_chaleur_2024 : l'ancien arrondi à 1 décimale transformait
+    // '0.040' en '0' et '0.140' en '0.1'.
+    vi.spyOn(fileStore, 'downloadXlsxFileAndConvertToJson').mockResolvedValue({
+      reseau_chaleur_2024: [
+        { identifiant_reseau: '0106C', contenu_co2: '0.020', contenu_co2_acv: '0.040' },
+        { identifiant_reseau: '0405C', contenu_co2: '0.100', contenu_co2_acv: '0.140' },
+        { identifiant_reseau: '0510C', contenu_co2: '1.20', contenu_co2_acv: '0.25' },
+        { identifiant_reseau: '0610C', contenu_co2: '10', contenu_co2_acv: '0.0' }
+      ]
+    });
+    vi.spyOn(fileStore, 'writeFileToLocalSystem').mockResolvedValue(null);
+    vi.spyOn(synchronizeC1Tables, 'execute').mockResolvedValue({});
+    vi.spyOn(synchronizeSolicitationTables, 'execute').mockResolvedValue({});
+    vi.spyOn(synchronizeDpeGesLimitValuesTables, 'execute').mockResolvedValue({});
+    vi.spyOn(addAdditionnalUeValuesTables, 'execute').mockResolvedValue({});
+
+    return synchronizeValeurTables.execute().then(() => {
+      const contenu = vi.mocked(fileStore.writeFileToLocalSystem).mock.calls[0][1];
+      const tvs = JSON.parse(contenu.match(/tvs = (\{[\s\S]*\});\n export/)[1]);
+      expect(tvs.reseau_chaleur_2024).toEqual([
+        { identifiant_reseau: '0106C', contenu_co2: '0.02', contenu_co2_acv: '0.04' },
+        { identifiant_reseau: '0405C', contenu_co2: '0.1', contenu_co2_acv: '0.14' },
+        { identifiant_reseau: '0510C', contenu_co2: '1.2', contenu_co2_acv: '0.25' },
+        { identifiant_reseau: '0610C', contenu_co2: '10', contenu_co2_acv: '0' }
+      ]);
+    });
+  });
 });
