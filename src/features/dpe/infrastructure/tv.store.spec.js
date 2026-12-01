@@ -498,10 +498,12 @@ describe('Lecture des tables de valeurs', () => {
   describe('lecture des valeurs de debits_ventilation', () => {
     test.each([
       {
+        // DPE 2.7 : le débit de l'aération par ouverture des fenêtres est porté par qvaerat_conv (#351)
         label: 'Ventilation par ouverture des fenêtres',
         enumTypeVentilation: '1',
         expected: {
-          qvarep_conv: '1.2',
+          qvarep_conv: '0',
+          qvaerat_conv: '1.2',
           qvasouf_conv: '1.2',
           smea_conv: '0'
         }

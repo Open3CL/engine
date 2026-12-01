@@ -47,7 +47,7 @@ export class DeperditionVentilationService extends DeperditionService {
       surfaceMenuiserieSansJoint,
       presenceJointNonRenseignee
     );
-    const debitsVentilation = this.#debitsVentilation(ventilationDE.enum_type_ventilation_id);
+    const debitsVentilation = this.debitsVentilation(ventilationDE.enum_type_ventilation_id);
 
     /** @type {VentilationDI} */
     return {
@@ -317,11 +317,13 @@ export class DeperditionVentilationService extends DeperditionService {
    * @param typeVentilation {number}
    * @return {{qvarep_conv?: number, qvasouf_conv?: number, smea_conv?: number}}
    */
-  #debitsVentilation(typeVentilation) {
+  debitsVentilation(typeVentilation) {
     const debitsVentilation = this.tvStore.getDebitsVentilation(typeVentilation);
 
     return {
-      qvarep_conv: Number(debitsVentilation?.qvarep_conv),
+      // Débit extrait = qvarep_conv + qvaerat_conv (aération par ouverture des fenêtres, DPE 2.7, #351)
+      qvarep_conv:
+        Number(debitsVentilation?.qvarep_conv) + Number(debitsVentilation?.qvaerat_conv ?? 0),
       qvasouf_conv: Number(debitsVentilation?.qvasouf_conv),
       smea_conv: Number(debitsVentilation?.smea_conv)
     };

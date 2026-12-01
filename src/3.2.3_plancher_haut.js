@@ -115,13 +115,13 @@ export default function calc_ph(ph, zc, pc_id, effetJoule) {
       break;
     }
     case "resistance isolation saisie justifiée observation de l'isolant installé et mesure de son épaisseur":
-    case 'resistance isolation saisie justifiée  à partir des documents justificatifs autorisés': {
+    case 'resistance isolation saisie justifiée à partir des documents justificatifs autorisés': {
       const r = requestInput(de, du, 'resistance_isolation', 'float');
       calc_uph0(di, de, du);
       di.uph = 1 / (1 / di.uph0 + r);
       break;
     }
-    case 'isolation inconnue  (table forfaitaire)':
+    case 'isolation inconnue (table forfaitaire)':
     case "année d'isolation différente de l'année de construction saisie justifiée (table forfaitaire)":
       tv_uph(di, de, du, de.enum_periode_isolation_id || pc_id, zc, effetJoule);
       calc_uph0(di, de, du);
@@ -145,7 +145,7 @@ export default function calc_ph(ph, zc, pc_id, effetJoule) {
       di.uph = Math.min(di.uph, di.uph0);
       break;
     }
-    case 'saisie direct u justifiée  (à partir des documents justificatifs autorisés)':
+    case 'saisie direct u justifiée (à partir des documents justificatifs autorisés)':
     case 'saisie direct u depuis rset/rsee( etude rt2012/re2020)':
       di.uph = requestInput(de, du, 'uph_saisi', 'float');
       break;

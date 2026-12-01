@@ -194,6 +194,7 @@ export const RG_CHAUDIERE_ELECTRIQUE = 0.97;
  */
 export const PVEIL_CHAUFFE_EAU_GAZ_INSTANTANE_TRIBU = 10;
 const TYPES_CHAUFFE_EAU_GAZ_INSTANTANE_2001_2015 = ['66', '113'];
+const BALLONS_ELECTRIQUES_CATEGORIE_C = ['71', '143'];
 const PVEILLEUSES_EXPORTEES_TRIBU = [10, 0.01];
 
 /**
@@ -373,7 +374,9 @@ export default function calc_gen_ecs(dpe, gen_ecs, ecs_di, ecs_de, GV, ca_id, zc
     di.rendement_stockage = 1 / (1 + (di.Qgw * rd) / (besoin_ecs * 1000));
     di.rendement_stockage_depensier = 1 / (1 + (di.Qgw * rd) / (besoin_ecs_dep * 1000));
     const type_generateur = enums.type_generateur_ecs[type_generateur_id];
-    if (type_generateur === 'ballon électrique à accumulation vertical catégorie c ou 3 étoiles') {
+    // Ballon électrique vertical catégorie C ou 3 étoiles, sans (71) ou avec (143) commande
+    // intelligente : identifiants plutôt que libellé (le libellé de 71 change en DPE 2.7, #351).
+    if (BALLONS_ELECTRIQUES_CATEGORIE_C.includes(String(type_generateur_id))) {
       di.rendement_stockage *= 1.08;
       di.rendement_stockage_depensier *= 1.08;
     }
