@@ -17,6 +17,32 @@ import { parseJsonWithDuplicateKeys } from './parse-json-duplicate-keys.js';
 
 const DIFF_VALUE_THRESHOLD = 5;
 
+/**
+ * Préfixe des sorties `ep_conso_5_usages*` à comparer selon le coefficient EP en vigueur à la date
+ * d'établissement du DPE : 2,3 avant le 01/01/2026, 1,9 en 2026, 1,7 (sortie principale) ensuite.
+ * @param dateEtablissementDpe {string}
+ * @return {string|null} préfixe `coeff_x_y_`, ou null pour la sortie principale
+ */
+export const prefixeCoeffEp = (dateEtablissementDpe) => {
+  const date = new Date(dateEtablissementDpe);
+  if (date < new Date('2026-01-01')) return 'coeff_2_3_';
+  if (date < new Date('2027-01-01')) return 'coeff_1_9_';
+  return null;
+};
+
+/**
+ * Chemin de la propriété de sortie Open3CL à comparer à la propriété du DPE d'origine.
+ * @param inputPropertyPath {string}
+ * @param prefixe {string|null} cf. prefixeCoeffEp
+ * @return {string}
+ */
+export const outputPropertyPathFor = (inputPropertyPath, prefixe) => {
+  if (prefixe && inputPropertyPath.includes('ep_conso_5_usages')) {
+    return inputPropertyPath.replace('ep_conso_5_usages', `${prefixe}ep_conso_5_usages`);
+  }
+  return inputPropertyPath;
+};
+
 const dpeStorageClient = new UploadDpeToObjectStorage();
 
 /**
@@ -144,24 +170,12 @@ const runEngineAndVerifyOutput = (inputDpe, dpeOutputs) => {
 
   let isValid = true;
 
-  const isDpeBeforeJanvier2026 =
-    new Date(inputDpe.administratif.date_etablissement_dpe) < new Date('2026-01-01');
+  const prefixe = prefixeCoeffEp(inputDpe.administratif.date_etablissement_dpe);
 
   DPE_PROPERTIES_TO_CHECK.forEach((inputPropertyPath) => {
     const properties = inputPropertyPath.split('.');
     const property = properties[properties.length - 1];
-    let outputPropertyPath = inputPropertyPath;
-    if (inputPropertyPath.includes('ep_conso_5_usages') && isDpeBeforeJanvier2026) {
-      outputPropertyPath = outputPropertyPath.replace(
-        'ep_conso_5_usages',
-        'coeff_2_3_ep_conso_5_usages'
-      );
-    } else if (inputPropertyPath.includes('ep_conso_5_usages_m2') && isDpeBeforeJanvier2026) {
-      outputPropertyPath = outputPropertyPath.replace(
-        'ep_conso_5_usages_m2',
-        'coeff_2_3_ep_conso_5_usages_m2'
-      );
-    }
+    const outputPropertyPath = outputPropertyPathFor(inputPropertyPath, prefixe);
 
     const diff = getDpeOutputValueDiff(
       inputDpe,
@@ -183,18 +197,7 @@ const runEngineAndVerifyOutput = (inputDpe, dpeOutputs) => {
 
     // Si plusieurs champs à valider, au moins un d'entre eux doit être valide
     const isDiffBelowThreshold = propertySegments.some((inputPropertyPath) => {
-      let outputPropertyPath = inputPropertyPath;
-      if (inputPropertyPath.includes('ep_conso_5_usages') && isDpeBeforeJanvier2026) {
-        outputPropertyPath = outputPropertyPath.replace(
-          'ep_conso_5_usages',
-          'coeff_2_3_ep_conso_5_usages'
-        );
-      } else if (inputPropertyPath.includes('ep_conso_5_usages_m2') && isDpeBeforeJanvier2026) {
-        outputPropertyPath = outputPropertyPath.replace(
-          'ep_conso_5_usages_m2',
-          'coeff_2_3_ep_conso_5_usages_m2'
-        );
-      }
+      const outputPropertyPath = outputPropertyPathFor(inputPropertyPath, prefixe);
 
       const diff = getDpeOutputValueDiff(
         inputDpe,

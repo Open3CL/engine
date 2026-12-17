@@ -304,14 +304,14 @@ Consommation      : 174 kWh/m²/an
 
 ### API publique
 
-| Fonction                         | Entrée                                      | Description                                                                 |
-| :------------------------------- | :------------------------------------------ | :-------------------------------------------------------------------------- |
-| `calcul_3cl(dpe, options?)`      | Objet JSON                                  | Calcule un DPE et renvoie l'objet enrichi de ses sorties                    |
-| `calcul_3cl_xml(xml, options?)`  | Chaîne XML                                  | Parse le XML puis appelle `calcul_3cl`                                      |
-| `get_classe_ges_dpe(dpe)`        | DPE calculé                                 | Recalcule les étiquettes énergie et climat                                  |
-| `get_seuils_classes(zc, ca, sh)` | Zone climatique, classe d'altitude, surface | Seuils A à F des étiquettes énergie et climat (montagne, < 40 m² interpolé) |
-| `get_conso_coeff_1_7_2027(dpe)`  | DPE calculé                                 | Projette la consommation avec le coefficient EP 1,7 (2027)                  |
-| `getVersion()`                   | –                                           | Version du moteur utilisée                                                  |
+| Fonction                         | Entrée                                      | Description                                                                  |
+| :------------------------------- | :------------------------------------------ | :--------------------------------------------------------------------------- |
+| `calcul_3cl(dpe, options?)`      | Objet JSON                                  | Calcule un DPE et renvoie l'objet enrichi de ses sorties                     |
+| `calcul_3cl_xml(xml, options?)`  | Chaîne XML                                  | Parse le XML puis appelle `calcul_3cl`                                       |
+| `get_classe_ges_dpe(dpe)`        | DPE calculé                                 | Recalcule les étiquettes énergie et climat                                   |
+| `get_seuils_classes(zc, ca, sh)` | Zone climatique, classe d'altitude, surface | Seuils A à F des étiquettes énergie et climat (montagne, < 40 m² interpolé)  |
+| `get_conso_coeff_1_7_2027(dpe)`  | DPE au coefficient EP 1,9                   | Projette au coefficient EP 1,7 un DPE établi en 2026 (sortie calculée à 1,9) |
+| `getVersion()`                   | –                                           | Version du moteur utilisée                                                   |
 
 ### Options de calcul
 

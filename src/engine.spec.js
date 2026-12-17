@@ -54,9 +54,9 @@ vi.mock('./conso.js', () => ({
   classe_bilan_dpe: vi.fn(),
   classe_emission_ges: vi.fn(),
   coef_ep: { tag: 'coef_ep' },
-  coef_ep_1_7: { tag: 'coef_ep_1_7' },
+  coef_ep_1_9: { tag: 'coef_ep_1_9' },
   coef_ep_2_3: { tag: 'coef_ep_2_3' },
-  COEFF_EP_1_7: 1.7,
+  COEFF_EP_1_9: 1.9,
   COEFF_EP_2_3: 2.3,
   seuils_classe_dpe: vi.fn(),
   seuils_classe_ges: vi.fn()
@@ -511,10 +511,10 @@ describe('calcul_3cl - run intégral (maison)', () => {
     // ilpa = '0' (materiaux anciens = 0).
     expect(calc_chauffage.mock.calls[0][12]).toBe('0');
 
-    // 3 calculs de conso (coef_ep, coef_ep_1_7, coef_ep_2_3).
+    // 3 calculs de conso : coef_ep (1,7, sortie principale), puis 1,9 et 2,3 (sorties antérieures).
     expect(calc_conso).toHaveBeenCalledTimes(3);
     expect(calc_conso.mock.calls[0][10]).toEqual({ tag: 'coef_ep' });
-    expect(calc_conso.mock.calls[1][10]).toEqual({ tag: 'coef_ep_1_7' });
+    expect(calc_conso.mock.calls[1][10]).toEqual({ tag: 'coef_ep_1_9' });
     expect(calc_conso.mock.calls[2][10]).toEqual({ tag: 'coef_ep_2_3' });
     // prorata ECS / chauffage neutres pour une maison.
     expect(calc_conso.mock.calls[0][7]).toBe(1);
@@ -535,7 +535,7 @@ describe('calcul_3cl - run intégral (maison)', () => {
       0.25,
       {}
     ]);
-    expect(calculateEnr.mock.calls[1][5]).toBe(1.7);
+    expect(calculateEnr.mock.calls[1][5]).toBe(1.9);
     expect(calculateEnr.mock.calls[2][5]).toBe(2.3);
     expect(calculateEnr.mock.calls[1][6]).toBe(0.25);
     expect(calculateEnr.mock.calls[2][6]).toBe(0.25);
@@ -581,6 +581,41 @@ describe('calcul_3cl - run intégral (maison)', () => {
 
     // Climatisation présente : calc_clim appelé.
     expect(calc_clim).toHaveBeenCalledTimes(1);
+  });
+
+  test('coefficient EP 1,7 effectif : sortie principale à 1,7, sorties 1,9 et 2,3 préfixées, alias 2027 / coeff_1_7', () => {
+    const dpe = makeDpe();
+    const conso = (classe, ep, m2) => ({
+      ep_conso: { classe_bilan_dpe: classe, ep_conso_5_usages: ep, ep_conso_5_usages_m2: m2 }
+    });
+    // Ordre des appels : coef_ep (1,7), coef_ep_1_9, coef_ep_2_3.
+    vi.mocked(calc_conso)
+      .mockReturnValueOnce(conso('C', 1700, 17))
+      .mockReturnValueOnce(conso('D', 1900, 19))
+      .mockReturnValueOnce(conso('E', 2300, 23));
+
+    calcul_3cl(dpe, { sanitize: false });
+
+    const ep = dpe.logement.sortie.ep_conso;
+    // Sortie principale : coefficient 1,7.
+    expect(ep.classe_bilan_dpe).toBe('C');
+    expect(ep.ep_conso_5_usages).toBe(1700);
+    expect(ep.ep_conso_5_usages_m2).toBe(17);
+    // DPE établis en 2026 : coefficient 1,9.
+    expect(ep.coeff_1_9_classe_bilan_dpe).toBe('D');
+    expect(ep.coeff_1_9_ep_conso_5_usages).toBe(1900);
+    expect(ep.coeff_1_9_ep_conso_5_usages_m2).toBe(19);
+    // DPE établis avant 2026 : coefficient 2,3.
+    expect(ep.coeff_2_3_classe_bilan_dpe).toBe('E');
+    expect(ep.coeff_2_3_ep_conso_5_usages).toBe(2300);
+    expect(ep.coeff_2_3_ep_conso_5_usages_m2).toBe(23);
+    // Compatibilité ascendante : coeff_1_7_* et *_2027 = sortie principale.
+    expect(ep.coeff_1_7_classe_bilan_dpe).toBe('C');
+    expect(ep.coeff_1_7_ep_conso_5_usages).toBe(1700);
+    expect(ep.coeff_1_7_ep_conso_5_usages_m2).toBe(17);
+    expect(ep.classe_bilan_dpe_2027).toBe('C');
+    expect(ep.ep_conso_5_usages_2027).toBe(1700);
+    expect(ep.ep_conso_5_usages_2027_m2).toBe(17);
   });
 
   test('autoconsommation PV : GES et coût recalculés sur les consommations nettes (Tribu Calcul_batiment.cs l.1188 / l.1318)', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 
-// Dépendances lourdes du worker mockées : seul `addGenerateurs` est testé ici.
+// Dépendances lourdes du worker mockées : seules les fonctions pures exportées sont testées ici.
 vi.mock('../../src/utils.js', () => ({
   set_bug_for_bug_compat: vi.fn(),
   set_tv_match_optimized_version: vi.fn()
@@ -22,7 +22,38 @@ vi.mock('./corpus_utils.js', () => ({
   setLoggerOn: vi.fn()
 }));
 
-const { addGenerateurs } = await import('./corpus_worker.mjs');
+const { addGenerateurs, prefixeCoeffEp, outputPropertyPathFor } =
+  await import('./corpus_worker.mjs');
+
+describe('prefixeCoeffEp / outputPropertyPathFor (coefficient EP selon la date du DPE)', () => {
+  test.each([
+    ['2025-12-31', 'coeff_2_3_'],
+    ['2026-01-01', 'coeff_1_9_'],
+    ['2026-12-31', 'coeff_1_9_'],
+    ['2027-01-01', null],
+    ['2027-06-15', null]
+  ])('DPE établi le %s => préfixe %s', (date, prefixe) => {
+    expect(prefixeCoeffEp(date)).toBe(prefixe);
+  });
+
+  test('ep_conso_5_usages et _m2 redirigés vers le préfixe du coefficient en vigueur', () => {
+    expect(outputPropertyPathFor('logement.sortie.ep_conso.ep_conso_5_usages', 'coeff_1_9_')).toBe(
+      'logement.sortie.ep_conso.coeff_1_9_ep_conso_5_usages'
+    );
+    expect(
+      outputPropertyPathFor('logement.sortie.ep_conso.ep_conso_5_usages_m2', 'coeff_2_3_')
+    ).toBe('logement.sortie.ep_conso.coeff_2_3_ep_conso_5_usages_m2');
+  });
+
+  test('sortie principale (1,7) et propriétés hors ep_conso_5_usages inchangées', () => {
+    expect(outputPropertyPathFor('logement.sortie.ep_conso.ep_conso_5_usages', null)).toBe(
+      'logement.sortie.ep_conso.ep_conso_5_usages'
+    );
+    expect(
+      outputPropertyPathFor('logement.sortie.emission_ges.emission_ges_5_usages', 'coeff_1_9_')
+    ).toBe('logement.sortie.emission_ges.emission_ges_5_usages');
+  });
+});
 
 /** Installation minimale portant un générateur du type donné. */
 const installation = (type, enumKey, id) => ({
