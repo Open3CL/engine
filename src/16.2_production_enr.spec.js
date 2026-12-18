@@ -529,7 +529,7 @@ describe('production ENR unit tests', () => {
     });
   });
 
-  test('should update ep conso with the default coeff ep (1.9) when no override', () => {
+  test('should update ep conso with the default coeff ep (1.7) when no override', () => {
     const productionElectricite = {
       conso_elec_ac_ecs: 200,
       conso_elec_ac_ch: 150,
@@ -549,18 +549,16 @@ describe('production ENR unit tests', () => {
       }
     };
 
-    // pas d'override => coefficient par défaut 1.9
+    // pas d'override => coefficient par défaut 1.7 (depuis le 01/01/2027)
     productionENR.updateEPConso(productionElectricite, conso, 10);
 
-    expect(conso.ep_conso).toStrictEqual({
-      ep_conso_ecs: 620, // 1000 - 1.9*200
-      ep_conso_ch: 215, // 500 - 1.9*150
-      ep_conso_fr: 610, // 800 - 1.9*100
-      ep_conso_eclairage: 425, // 900 - 1.9*250
-      ep_conso_totale_auxiliaire: 680, // 1250 - 1.9*300
-      ep_conso_5_usages: 3100, // 5000 - 1.9*1000
-      ep_conso_5_usages_m2: 310 // floor(3100 / 10)
-    });
+    expect(conso.ep_conso.ep_conso_ecs).toBeCloseTo(660, 9); // 1000 - 1.7*200
+    expect(conso.ep_conso.ep_conso_ch).toBeCloseTo(245, 9); // 500 - 1.7*150
+    expect(conso.ep_conso.ep_conso_fr).toBeCloseTo(630, 9); // 800 - 1.7*100
+    expect(conso.ep_conso.ep_conso_eclairage).toBeCloseTo(475, 9); // 900 - 1.7*250
+    expect(conso.ep_conso.ep_conso_totale_auxiliaire).toBeCloseTo(740, 9); // 1250 - 1.7*300
+    expect(conso.ep_conso.ep_conso_5_usages).toBeCloseTo(3300, 9); // 5000 - 1.7*1000
+    expect(conso.ep_conso.ep_conso_5_usages_m2).toBe(330); // floor(3300 / 10)
   });
 
   test.each([

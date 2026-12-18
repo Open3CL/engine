@@ -13,9 +13,9 @@ import calc_conso, {
   classe_bilan_dpe,
   classe_emission_ges,
   coef_ep,
-  coef_ep_1_7,
+  coef_ep_1_9,
   coef_ep_2_3,
-  COEFF_EP_1_7,
+  COEFF_EP_1_9,
   COEFF_EP_2_3,
   seuils_classe_dpe,
   seuils_classe_ges
@@ -711,7 +711,7 @@ export function calcul_3cl(inputDpe, options) {
     conso.cout = consoNette.cout;
   }
 
-  const conso1_7 = calc_conso(
+  const conso1_9 = calc_conso(
     Sh,
     zc_id,
     ca_id,
@@ -722,7 +722,7 @@ export function calcul_3cl(inputDpe, options) {
     prorataECS,
     prorataChauffage,
     dateDpe,
-    coef_ep_1_7,
+    coef_ep_1_9,
     th === 'immeuble' ? Nb_lgt : 1,
     ratioSurfaceCoutCollectif,
     {},
@@ -731,11 +731,11 @@ export function calcul_3cl(inputDpe, options) {
 
   productionENR.calculateEnr(
     dpe.logement.production_elec_enr,
-    conso1_7,
+    conso1_9,
     Sh,
     th,
     zc_id,
-    COEFF_EP_1_7,
+    COEFF_EP_1_9,
     ratioPv
   );
 
@@ -781,19 +781,33 @@ export function calcul_3cl(inputDpe, options) {
     ...conso
   };
 
+  /**
+   * Depuis le 01/01/2027, la sortie principale est calculée avec le coefficient EP 1,7 (#176).
+   * Les sorties avec les coefficients antérieurs (2,3 avant 2026, 1,9 en 2026) restent exposées
+   * sous un préfixe `coeff_x_y_` pour les DPE établis avant 2027.
+   */
   logement.sortie.ep_conso = {
     ...logement.sortie.ep_conso,
     coeff_2_3_classe_bilan_dpe: conso2_3.ep_conso.classe_bilan_dpe,
     coeff_2_3_ep_conso_5_usages: conso2_3.ep_conso.ep_conso_5_usages,
     coeff_2_3_ep_conso_5_usages_m2: conso2_3.ep_conso.ep_conso_5_usages_m2,
-    coeff_1_7_classe_bilan_dpe: conso1_7.ep_conso.classe_bilan_dpe,
-    coeff_1_7_ep_conso_5_usages: conso1_7.ep_conso.ep_conso_5_usages,
-    coeff_1_7_ep_conso_5_usages_m2: conso1_7.ep_conso.ep_conso_5_usages_m2
+    coeff_1_9_classe_bilan_dpe: conso1_9.ep_conso.classe_bilan_dpe,
+    coeff_1_9_ep_conso_5_usages: conso1_9.ep_conso.ep_conso_5_usages,
+    coeff_1_9_ep_conso_5_usages_m2: conso1_9.ep_conso.ep_conso_5_usages_m2
   };
 
-  logement.sortie.ep_conso.classe_bilan_dpe_2027 = conso1_7.ep_conso.classe_bilan_dpe;
-  logement.sortie.ep_conso.ep_conso_5_usages_2027 = conso1_7.ep_conso.ep_conso_5_usages;
-  logement.sortie.ep_conso.ep_conso_5_usages_2027_m2 = conso1_7.ep_conso.ep_conso_5_usages_m2;
+  /**
+   * Champs conservés pour compatibilité ascendante : le coefficient 1,7 étant désormais celui de
+   * la sortie principale, `coeff_1_7_*` et `*_2027` en sont des alias (cf. `_2026` lors du
+   * passage à 1,9, #132).
+   */
+  const ep = logement.sortie.ep_conso;
+  ep.coeff_1_7_classe_bilan_dpe = ep.classe_bilan_dpe;
+  ep.coeff_1_7_ep_conso_5_usages = ep.ep_conso_5_usages;
+  ep.coeff_1_7_ep_conso_5_usages_m2 = ep.ep_conso_5_usages_m2;
+  ep.classe_bilan_dpe_2027 = ep.classe_bilan_dpe;
+  ep.ep_conso_5_usages_2027 = ep.ep_conso_5_usages;
+  ep.ep_conso_5_usages_2027_m2 = ep.ep_conso_5_usages_m2;
 
   return dpe;
 }
@@ -850,12 +864,13 @@ export function get_seuils_classes(zone_climatique_id, classe_altitude_id, surfa
 }
 
 /**
- * Calcul de la nouvelle conso suite à la modification du coefficient pour le chauffage électrique
- * Applicable uniquement à partir de janvier 2027
+ * Projection au coefficient EP 1,7 (01/01/2027) d'un DPE dont la sortie a été calculée avec le
+ * coefficient 1,9 (DPE établi en 2026). Les sorties d'Open3CL étant désormais calculées
+ * directement avec le coefficient 1,7, cette projection ne s'applique pas à elles.
  *
  * {@link https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054747079}
  *
- * @param dpe {FullDpe}
+ * @param dpe {FullDpe} DPE dont la sortie `ep_conso` est exprimée avec le coefficient 1,9
  * @returns {{ep_conso_5_usages_2027: number; ep_conso_5_usages_m2_2027: number; classe_bilan_dpe_2027: string}}
  */
 export function get_conso_coeff_1_7_2027(dpe) {

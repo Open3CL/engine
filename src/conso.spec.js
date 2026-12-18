@@ -402,7 +402,7 @@ describe('calc_conso - agrégation des consommations', () => {
     errorSpy.mockRestore();
   });
 
-  test('chauffage électrique individuel : EF, EP (×1,9), GES et coût déterministes', () => {
+  test('chauffage électrique individuel : EF, EP (×1,7), GES et coût déterministes', () => {
     const ch = [
       installCh({ cle_repartition_ch: 1 }, [
         genCh('1', { conso_ch: 1000, conso_ch_depensier: 1200 })
@@ -413,8 +413,8 @@ describe('calc_conso - agrégation des consommations', () => {
 
     // EF : passe-plat (coefficient nul)
     expect(res.ef_conso.conso_ch).toBe(1000);
-    // EP : coefficient électricité 1,9
-    expect(res.ep_conso.ep_conso_ch).toBeCloseTo(1900, 9);
+    // EP : coefficient électricité 1,7 (depuis le 01/01/2027)
+    expect(res.ep_conso.ep_conso_ch).toBeCloseTo(1700, 9);
     // GES : coef_ges['électricité ch'] = 0,079
     expect(res.emission_ges.emission_ges_ch).toBeCloseTo(79, 9);
     // Coût : cout_electricite(1000) = 149 + 0,14066 * 1000
@@ -860,9 +860,9 @@ describe('calc_conso - agrégation des consommations', () => {
     const ecs = [installEcs({}, [genEcs(undefined, { conso_ecs: 100, conso_ecs_depensier: 120 })])];
 
     const res = calc_conso(100, 1, 1, [], [], ecs, [], 1, 1, DATE_DPE, coef_ep);
-    // clé = 1 * 1 => conso_ecs = 100 ; EP électricité => 100 * 1,9
+    // clé = 1 * 1 => conso_ecs = 100 ; EP électricité => 100 * 1,7
     expect(res.ef_conso.conso_ecs).toBe(100);
-    expect(res.ep_conso.ep_conso_ecs).toBeCloseTo(190, 9);
+    expect(res.ep_conso.ep_conso_ecs).toBeCloseTo(170, 9);
   });
 
   test.each([
@@ -1469,7 +1469,7 @@ describe('calc_conso - coût des convecteurs bi-jonction (base collective + appo
       20
     );
     expect(res.ef_conso.conso_ch).toBeCloseTo(2400, 9);
-    expect(res.ep_conso.ep_conso_ch).toBeCloseTo(2400 * 1.9, 9);
+    expect(res.ep_conso.ep_conso_ch).toBeCloseTo(2400 * 1.7, 9);
   });
 });
 

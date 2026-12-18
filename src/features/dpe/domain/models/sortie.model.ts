@@ -20,8 +20,17 @@ export interface Sortie extends Omit<XsdLogementSortie, 'ep_conso'> {
 export type Deperdition = XsdLogementSortieDeperdition;
 export type ApportEtBesoin = XsdLogementSortieApportEtBesoin;
 export type EfConso = XsdLogementSortieEfConso;
-/** + champs Open3CL hors XSD : indicateurs « 2027 ». */
+/** + champs Open3CL hors XSD : sorties aux coefficients EP antérieurs et alias « 2027 ». */
 export type EpConso = XsdLogementSortieEpConso & {
+  coeff_2_3_classe_bilan_dpe?: string;
+  coeff_2_3_ep_conso_5_usages?: number;
+  coeff_2_3_ep_conso_5_usages_m2?: number;
+  coeff_1_9_classe_bilan_dpe?: string;
+  coeff_1_9_ep_conso_5_usages?: number;
+  coeff_1_9_ep_conso_5_usages_m2?: number;
+  coeff_1_7_classe_bilan_dpe?: string;
+  coeff_1_7_ep_conso_5_usages?: number;
+  coeff_1_7_ep_conso_5_usages_m2?: number;
   classe_bilan_dpe_2027?: string;
   ep_conso_5_usages_2027?: number;
   ep_conso_5_usages_2027_m2?: number;
