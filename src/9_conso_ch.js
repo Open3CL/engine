@@ -85,7 +85,15 @@ export function conso_ch(
   gen_ch_list
 ) {
   const gen_lge_id = requestInputID(de, du, 'lien_generateur_emetteur');
-  const coef = coef_ch(de.fch || 0.5)[cfg_ch][_pos] || 1;
+  // PAC hybride en configuration « chaudière en relève de PAC » : le partage du besoin est déjà
+  // appliqué par le prorata de zone (getProrataGenerateur, 9_chauffage.js) ; ne pas le cumuler
+  // avec le coefficient de la configuration (issue #345).
+  const typeGenId = Number(de.enum_type_generateur_ch_id);
+  const isPacHybrideReleve =
+    cfg_ch === 'installation de chauffage avec chaudière en relève de pac' &&
+    typeGenId >= 145 &&
+    typeGenId <= 170;
+  const coef = isPacHybrideReleve ? 1 : coef_ch(de.fch || 0.5)[cfg_ch][_pos] || 1;
 
   let em_filt;
 
